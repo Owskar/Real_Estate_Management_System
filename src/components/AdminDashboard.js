@@ -42,7 +42,7 @@ const AdminDashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/api/admin/users');
+      const response = await axios.get('http://localhost:8090/api/admin/users');
       setUsers(response.data);
     } catch (error) {
       console.error('Error fetching users', error);
@@ -51,7 +51,7 @@ const AdminDashboard = () => {
 
   const handleCreateUser = async () => {
     try {
-      const response = await axios.post('http://localhost:8080/api/admin/users', newUser);
+      const response = await axios.post('http://localhost:8090/api/admin/users', newUser);
       setUsers([...users, response.data]);
       setNewUser({ firstName: '', lastName: '', mobileNumber: '', username: '', password: '', role: '' });
       alert("User added successfully.")
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
 
   const handleUpdateUser = async (id) => {
     try {
-      const response = await axios.put(`http://localhost:8080/api/admin/users/${id}`, editUserData);
+      const response = await axios.put(`http://localhost:8090/api/admin/users/${id}`, editUserData);
       setUsers(users.map(user => (user.id === id ? response.data : user)));
       setEditingUser(null);
     } catch (error) {
@@ -72,7 +72,7 @@ const AdminDashboard = () => {
 
   const handleDeleteUser = async (id) => {
     try {
-      await axios.delete(`http://localhost:8080/api/admin/users/${id}`);
+      await axios.delete(`http://localhost:8090/api/admin/users/${id}`);
       setUsers(users.filter(user => user.id !== id));
     } catch (error) {
       console.error('Error deleting user', error);
