@@ -1,1 +1,13 @@
 node_modules
+
+# Build output
+/build/
+RSE/target/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Environment
+.env
